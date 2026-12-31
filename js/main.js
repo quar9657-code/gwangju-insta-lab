@@ -53,67 +53,10 @@
     reveals.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- 1분 단계 진단 ---------- */
-  var quizForm = $("#quizForm");
-  var quizResult = $("#quizResult");
-  var RESULT = {
-    beginner: {
-      name: "초급반",
-      title: "초급반이 잘 맞습니다",
-      desc: "기초부터 차근차근. 무엇을 올릴지 정하는 것부터 첫 콘텐츠까지 함께 시작합니다.",
-      href: "#level-beginner"
-    },
-    intermediate: {
-      name: "중급반",
-      title: "중급반이 잘 맞습니다",
-      desc: "운영은 하고 계시네요. 방향을 다시 잡고 지금의 정체를 돌파할 차례입니다.",
-      href: "#level-intermediate"
-    },
-    advanced: {
-      name: "고급반",
-      title: "고급반이 잘 맞습니다",
-      desc: "이미 잘하고 계십니다. 이제 제작을 맡기거나 자동화로 효율을 높일 때입니다.",
-      href: "#level-advanced"
-    }
-  };
-  if (quizForm && quizResult) {
-    quizForm.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var hint = $("#quizHint");
-      var answers = ["q1", "q2", "q3"].map(function (n) {
-        var el = quizForm.querySelector('input[name="' + n + '"]:checked');
-        return el ? el.value : null;
-      });
-      if (answers.indexOf(null) !== -1) {
-        if (hint) hint.textContent = "세 가지 질문에 모두 답해 주세요.";
-        return;
-      }
-      if (hint) hint.textContent = "";
-
-      var counts = { beginner: 0, intermediate: 0, advanced: 0 };
-      answers.forEach(function (v) { counts[v]++; });
-      var max = Math.max(counts.beginner, counts.intermediate, counts.advanced);
-      var top = Object.keys(counts).filter(function (k) { return counts[k] === max; });
-      /* 동점이면 현재 계정 상태(Q1) 답을 기준으로 */
-      var level = top.length > 1 && top.indexOf(answers[0]) !== -1 ? answers[0] : top[0];
-
-      var r = RESULT[level];
-      $("#quizResultTitle").textContent = r.title;
-      $("#quizResultDesc").textContent = r.desc;
-      var link = $("#quizResultLink");
-      link.setAttribute("href", r.href);
-      link.textContent = r.name + " 자세히 보기";
-
-      quizResult.hidden = false;
-      quizResult.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-    });
-  }
-
   /* ---------- 모바일 고정 버튼: 문의 구역·푸터에서는 숨김 ---------- */
   var floating = $(".floating-cta");
   var hideTargets = [$("#contact"), $(".site-footer")].filter(Boolean);
   if (floating && hideTargets.length && "IntersectionObserver" in window) {
-    var visible = 0;
     var seen = [];
     var fo = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -121,8 +64,7 @@
         if (e.isIntersecting && i === -1) { seen.push(e.target); }
         if (!e.isIntersecting && i !== -1) { seen.splice(i, 1); }
       });
-      visible = seen.length;
-      floating.classList.toggle("is-hidden", visible > 0);
+      floating.classList.toggle("is-hidden", seen.length > 0);
     }, { threshold: 0.12 });
     hideTargets.forEach(function (el) { fo.observe(el); });
   }
