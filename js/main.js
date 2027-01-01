@@ -36,7 +36,7 @@
     });
     $$("#nav a").forEach(function (a) { a.addEventListener("click", closeMenu); });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 860) closeMenu();
+      if (window.innerWidth > 1100) closeMenu();
     });
   }
 
