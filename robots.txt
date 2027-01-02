@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://gwangjulab.com/sitemap.xml
+
+#DaumWebMasterTool:16261a9bbdba99e9f3c8a20669ffc2d50d7d4a0062a74646240ddae92e1da0e0:ufa8yTP8guGRefKKNIdiAg==
