@@ -343,7 +343,8 @@ h1,h2,h3,h4{font-family:var(--display);text-wrap:balance}
 .compare-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .compare-table th,.compare-table td{padding:15px 18px;vertical-align:top;line-height:1.55;border-top:1px solid rgba(255,255,255,.14);text-wrap:pretty}
 .compare-table thead th{border-top:none;color:#fff;font-weight:800;font-size:.95rem}
-.compare-table thead th:first-child{width:17%}
+.compare-table thead th:first-child{width:18%}
+.compare-table thead th small{display:block;font-weight:500;font-size:.84rem;color:var(--on-ink-soft)}
 .compare-table tbody th{color:var(--on-ink-soft);font-weight:700;font-size:.92rem}
 .compare-table td{color:var(--on-ink)}
 .compare-table .is-us{background:var(--sun);color:var(--ink);font-weight:800;border-top-color:rgba(27,23,19,.2)}
@@ -419,17 +420,18 @@ h1,h2,h3,h4{font-family:var(--display);text-wrap:balance}
 
   .ways{box-shadow:5px 5px 0 var(--ink)}
   .fit{grid-template-columns:minmax(0,1fr)}
-  /* 비교표: 좁은 화면에서는 항목 이름을 한 줄 위로 올리고, 세 칸을 나란히 둔다 */
-  .compare-table{display:block;border-radius:18px;font-size:.86rem}
+  /* 비교표: 좁은 화면에서는 항목 이름을 한 줄 위로 올리고, 두 칸을 나란히 둔다 */
+  .compare-table{display:block;border-radius:18px;font-size:.92rem}
   .compare-table thead,.compare-table tbody{display:block}
-  .compare-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);background:linear-gradient(rgba(27,23,19,.2),rgba(27,23,19,.2)) 100% 0/39.394% 1px no-repeat,linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) 0 0/60.606% 1px no-repeat,linear-gradient(var(--sun),var(--sun)) 100% 0/39.394% 100% no-repeat}
-  .compare-table thead tr{align-items:center;background:linear-gradient(var(--sun),var(--sun)) 100% 0/39.394% 100% no-repeat}
-  .compare-table th,.compare-table td{padding:5px 10px 13px;border-top:none;line-height:1.5}
+  .compare-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:linear-gradient(rgba(27,23,19,.2),rgba(27,23,19,.2)) 100% 0/50% 1px no-repeat,linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) 0 0/50% 1px no-repeat,linear-gradient(var(--sun),var(--sun)) 100% 0/50% 100% no-repeat}
+  .compare-table thead tr{align-items:center;background:linear-gradient(var(--sun),var(--sun)) 100% 0/50% 100% no-repeat}
+  .compare-table th,.compare-table td{padding:4px 14px 14px;border-top:none;line-height:1.5}
   .compare-table .is-us{background:none}
-  .compare-table thead th{padding:12px 10px;font-size:.82rem;line-height:1.4}
+  .compare-table thead th{padding:13px 14px;font-size:.92rem;line-height:1.4}
   .compare-table thead th:first-child{display:none}
-  .compare-table thead .is-us{font-size:.9rem}
-  .compare-table tbody th{grid-column:1/-1;padding:11px 10px 0;color:#fff;font-size:.86rem;font-weight:800}
+  .compare-table thead th small{font-size:.8rem}
+  .compare-table thead .is-us{font-size:1rem}
+  .compare-table tbody th{grid-column:1/-1;padding:12px 14px 0;color:var(--on-ink-soft);font-size:.84rem;font-weight:700}
   .hit{grid-template-columns:minmax(0,1fr);gap:10px}
   .band--mist .member+.member{border-top-color:#DCD9D3}
   .footer-inner{grid-template-columns:minmax(0,1fr);gap:26px}
